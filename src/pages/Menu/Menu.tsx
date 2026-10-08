@@ -1,5 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './Menu.scss';
+import { productsController } from '@/services/api/controllers/products-controller';
+import { getDefaultPageable } from '@/types/common/pageable.type';
+import { ProductDto } from '@/types/products/products.type';
 const categories = [
     {
         id: 0,
@@ -32,6 +35,16 @@ const dishes = [
 
 const Menu = () => {
     const [filter, setFilter] = useState<null | number>(null);
+    const [pageable] = useState(getDefaultPageable())
+    const [products, setProducts] = useState<ProductDto[]>([]);
+    useEffect(() => {
+        productsController.getProducts(pageable)
+            .then((response) => {
+                console.log(response.data.content);
+                setProducts(response.data.content);
+            })
+            .catch((error) => console.log(error));
+    }, [pageable])
     return (
         <div className="home-page">
             <div className="container">
@@ -43,6 +56,12 @@ const Menu = () => {
                         <h2>{category.name}</h2>
                     </button>
 
+                ))}
+
+                {products?.map((item: ProductDto, key: number) => (
+                    <div>
+                        {item.name} / {item.price}
+                    </div>
                 ))}
 
                 {dishes.map((dish) => (
