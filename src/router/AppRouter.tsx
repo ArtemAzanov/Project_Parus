@@ -10,10 +10,10 @@ import Menu from '@/pages/Menu/Menu';
 const AppRouter = () => {
     return <Routes>
         <Route path="/" element={<MainLayout />}>
-            <Route index element={<Home />} />
+            <Route index element={<Menu />} />
             <Route path="about" element={<About />} />
             <Route path="*" element={<NotFound />} />
-            <Route path="menu" element={<Menu />} />
+            <Route path="auth" element={<Home />} />
         </Route>
     </Routes>
 };

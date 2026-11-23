@@ -3,8 +3,8 @@ import './Header.scss';
 
 const Header = () => {
     const navItems = [
-        { path: '/', label: 'Профиль' },
-        { path: 'menu', label: 'Меню' },
+        { path: 'auth', label: 'Вход' },
+        { path: '/', label: 'Меню' },
         
     ];
 
