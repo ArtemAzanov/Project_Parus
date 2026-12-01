@@ -5,6 +5,7 @@ const Header = () => {
     const navItems = [
         { path: 'auth', label: 'Вход' },
         { path: '/', label: 'Меню' },
+         { path: 'create', label: 'Создание продукта' },
         
     ];
 
