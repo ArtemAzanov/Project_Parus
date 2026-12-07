@@ -1,8 +1,11 @@
 import { useState } from 'react';
 import './Home.scss';
 import { authController } from '@/services/api/controllers/auth-controller';
+import { useNavigate } from 'react-router-dom';
 
 const Home = () => {
+    const navigation = useNavigate();
+
     const [login, setLogin] = useState('')
     const [inregister, setInregister] = useState(false);
     const [password, setPassword] = useState('')
@@ -19,13 +22,14 @@ const Home = () => {
                     console.log(response)
                     localStorage.setItem('token', response.data.token);
                     localStorage.setItem('username', response.data.username);
+                    navigation('/');
                 })
                 .catch((error)=>{
                     console.log(error)
                 })
         }else{
             const data = {
-                login: login,
+                  username: login,
                 password: password
             }
             authController.login(data)
@@ -33,6 +37,7 @@ const Home = () => {
                     console.log(response)
                     localStorage.setItem('token', response.data.token);
                     localStorage.setItem('username', response.data.username);
+                    navigation('/');
                 })
                 .catch((error)=>{
                     console.log(error)

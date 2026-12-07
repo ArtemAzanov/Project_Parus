@@ -3,7 +3,7 @@ export type AuthDto = {
   password: string
 }
 export type LoginDto = {
-  login: string,
+  username: string,
   password: string
 }
 
