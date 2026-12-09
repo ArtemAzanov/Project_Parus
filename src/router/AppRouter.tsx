@@ -3,6 +3,7 @@ import MainLayout from '@/layouts/MainLayout/MainLayout';
 import Home from '@/pages/Home/Home';
 import About from '@/pages/About/About';
 import NotFound from '@/pages/NotFound/NotFound';
+import CreateCategory from '@/pages/Create/CreateCategory';
 import Menu from '@/pages/Menu/Menu';
 import CreateProduct from '@/pages/Create/CreateProduct';
 
@@ -13,7 +14,7 @@ const AppRouter = () => {
                 <Route index element={<Menu />} />
                 <Route path="about" element={<About />} />
                 <Route path="auth" element={<Home />} />
-                
+                <Route path="create-category" element={<CreateCategory />} />
                 {/* Конкретные пути идут до звездочки! */}
                 <Route path="create" element={<CreateProduct />} />
                 

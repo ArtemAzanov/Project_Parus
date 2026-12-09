@@ -11,6 +11,7 @@ const Header = () => {
     const navItems = [
         { path: '/', label: 'Меню' },
         { path: 'create', label: 'Создание продукта' },
+         { path: 'create-category', label: 'Создание категории' },
 
     ];
 
