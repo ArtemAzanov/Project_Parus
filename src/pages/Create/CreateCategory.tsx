@@ -1,83 +1,62 @@
-import { useState } from 'react';
+import { categoriesController } from '@/services/api/controllers/categories-controller';
+import React, { useState } from 'react';
 
-export default function CreateCategory() {
-  const [name, setName] = useState('');
+const CreateCategory: React.FC = () => {
+  const [name, setName] = useState<string>('');
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [success, setSuccess] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setError(null);
     setSuccess(false);
     setIsLoading(true);
 
-    // Берем токен из localStorage (тот, который сохранили при входе)
-    // Если вы сохраняли под ключом 'token', замените на 'token'
-    const token = localStorage.getItem('jwt_token'); 
+    // Отправляем данные, соответствующие CategoryRequest / CategoryDto
+    const data = { name };
 
-    try {
-      // Отправляем запрос напрямую через fetch
-      const response = await fetch('http://localhost:8080/api/v1/categories', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}` // Передаем токен
-        },
-        body: JSON.stringify({ name })
+    categoriesController.createCategory(data)
+      .then(() => {
+        setSuccess(true);
+        setName('');
+      })
+      .catch((error) => {
+        console.log(error);
+        setError("Ошибка при создании категории. Возможно, вы не администратор.");
+      })
+      .finally(() => {
+        setIsLoading(false);
       });
-
-      if (response.status === 403) {
-        throw new Error("Доступ запрещен. Вы не администратор.");
-      }
-
-      if (!response.ok) {
-        throw new Error("Ошибка при создании категории. Проверьте данные.");
-      }
-
-      setSuccess(true);
-      setName('');
-    } catch (err: any) {
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
-    }
   };
 
   return (
-    <div style={{ maxWidth: '500px', margin: '20px auto', fontFamily: 'sans-serif' }}>
-      <h2>Создание категории</h2>
-      
-      {error && <div style={{ color: 'red', marginBottom: '15px', padding: '10px', backgroundColor: '#ffe6e6' }}>{error}</div>}
-      {success && <div style={{ color: 'green', marginBottom: '15px', padding: '10px', backgroundColor: '#e6ffe6' }}>Категория успешно создана!</div>}
+    <div style={{ maxWidth: '500px', margin: '0 auto' }}>
+      <h2>Создание новой категории</h2>
+
+      {error && <div style={{ color: 'red', marginBottom: '15px' }}>{error}</div>}
+      {success && <div style={{ color: 'green', marginBottom: '15px' }}>Категория успешно создана!</div>}
 
       <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
-        <div>
-          <label style={{ display: 'block', marginBottom: '5px' }}>Название категории:</label>
-          <input 
-            type="text" 
-            placeholder="Например: Напитки"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            required 
-            style={{ width: '100%', padding: '10px' }}
-          />
-        </div>
-        
-        <button 
-          type="submit" 
+        <input
+          type="text"
+          placeholder="Название категории"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+          style={{ padding: '10px' }}
+        />
+
+        <button
+          type="submit"
           disabled={isLoading}
-          style={{ 
-            padding: '10px', 
-            backgroundColor: '#4CAF50', 
-            color: 'white', 
-            border: 'none', 
-            cursor: isLoading ? 'not-allowed' : 'pointer' 
-          }}
+          style={{ padding: '10px', backgroundColor: '#4CAF50', color: 'white', border: 'none', cursor: 'pointer' }}
         >
-          {isLoading ? 'Создание...' : 'Создать категорию'}
+          {isLoading ? 'Отправка...' : 'Создать категорию'}
         </button>
       </form>
     </div>
   );
-}
+};
+
+export default CreateCategory;

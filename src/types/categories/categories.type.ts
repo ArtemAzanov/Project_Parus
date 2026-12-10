@@ -1,4 +1,4 @@
-export interface CategoryRequest {
+export interface CategoryDto {
   name: string;
 }
 
